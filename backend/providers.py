@@ -40,6 +40,7 @@ class Provider(Protocol):
 class StubProvider:
     name = "stub"
     model = "fixed-v2"
+    stream_delay = 0.0  # class default keeps subclasses that skip __init__ working
 
     def __init__(self, stream_delay: float = 0.0) -> None:
         # Demo-only pause before a streamed draft, so progress and Stop are visible offline.

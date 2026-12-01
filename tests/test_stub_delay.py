@@ -65,3 +65,13 @@ def test_delay_is_cancellable():
             await task
 
     asyncio.run(run())
+
+
+def test_subclass_that_skips_init_still_streams(sleep):
+    class CustomStub(StubProvider):
+        def __init__(self):
+            pass
+
+    draft = asyncio.run(CustomStub().generate_stream(REQUEST))
+    sleep.assert_not_awaited()
+    assert draft.route == "contact_vet"
