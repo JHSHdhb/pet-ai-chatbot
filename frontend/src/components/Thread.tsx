@@ -27,7 +27,15 @@ function BotRow({ children, avatar = true }: { children: ReactNode; avatar?: boo
   );
 }
 
-function TurnReply({ turn, live, notes, onStop }: { turn: Turn; live: boolean; notes: string; onStop(): void }) {
+interface TurnReplyProps {
+  turn: Turn;
+  live: boolean;
+  pinned: boolean;
+  notes: string;
+  onStop(): void;
+}
+
+function TurnReply({ turn, live, pinned, notes, onStop }: TurnReplyProps) {
   if (live) {
     const showStrip = turn.action && toneFor(turn.action.next_action) !== 'emergency';
     return (
@@ -45,13 +53,14 @@ function TurnReply({ turn, live, notes, onStop }: { turn: Turn; live: boolean; n
   }
   if (!turn.result && !turn.failure) return null;
 
-  const result = turn.result ?? UNAVAILABLE;
+  // A dropped stream keeps whatever action the server had already established.
+  const result = turn.result ?? { ...UNAVAILABLE, next_action: turn.action?.next_action ?? CONTACT_ACTION };
   const progressed = turn.stages.includes('retrieving') || turn.stages.includes('generating');
   let reply: ReactNode;
   if (!turn.failure && result.route === 'ask_followup' && result.question) {
     reply = <QuestionCard question={result.question} action={result.next_action} />;
-  } else if (toneFor(result.next_action, result.route) === 'emergency') {
-    reply = null; // The pinned emergency card carries it.
+  } else if (toneFor(result.next_action, result.route) === 'emergency' || (pinned && turn.failure)) {
+    reply = null; // The pinned emergency card carries it; never add a calmer card beneath.
   } else {
     reply = <AnswerCard response={result} failure={turn.failure} errorType={turn.errorType} notes={notes} />;
   }
@@ -80,7 +89,13 @@ export function Thread({ state, onStop }: { state: CaseState; onStop(): void }) 
       {state.turns.map((turn, i) => (
         <div className="turn" key={i}>
           <p className="bubble-user">{turn.message}</p>
-          <TurnReply turn={turn} live={state.phase === 'streaming' && i === last} notes={notes} onStop={onStop} />
+          <TurnReply
+            turn={turn}
+            live={state.phase === 'streaming' && i === last}
+            pinned={state.emergency !== null}
+            notes={notes}
+            onStop={onStop}
+          />
         </div>
       ))}
     </div>

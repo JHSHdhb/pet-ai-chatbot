@@ -61,3 +61,25 @@ test('Thread is a polite live log and user bubbles carry the wrapping class', ()
   expect(screen.getByRole('log')).toHaveAttribute('aria-live', 'polite');
   expect(screen.getByText('x'.repeat(300))).toHaveClass('bubble-user');
 });
+
+test('a dropped stream after an urgent action keeps the urgent action', () => {
+  const state = run(
+    ...begin('My cat is straining in the litter box.'),
+    ev({ type: 'section', data: action(ACTIONS.urgent) }),
+    { type: 'ended', outcome: 'interrupted' },
+  );
+  render(<Thread state={state} onStop={() => {}} />);
+  expect(screen.getByRole('heading', { name: ACTIONS.urgent })).toBeInTheDocument();
+  expect(screen.getByRole('article')).toHaveClass('tone-urgent');
+});
+
+test('a failed turn under a pinned emergency adds no contact card', () => {
+  const state = run(
+    ...begin('My cat cannot pee.'),
+    ev({ type: 'section', data: action(ACTIONS.emergency, [CORNELL]) }),
+    { type: 'ended', outcome: 'interrupted' },
+  );
+  render(<Thread state={state} onStop={() => {}} />);
+  expect(screen.getByRole('alert')).toBeInTheDocument();
+  expect(screen.queryByText('Your next step')).not.toBeInTheDocument();
+});

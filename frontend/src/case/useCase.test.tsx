@@ -77,6 +77,22 @@ describe('useCase', () => {
     expect(hook.result.current.state).toEqual(initialState);
   });
 
+  test('a case started right after reset ignores the old request outcome', async () => {
+    const { server, hook, begin } = setup();
+    begin('first');
+    act(() => {
+      hook.result.current.reset();
+      hook.result.current.selectSpecies('cat');
+      hook.result.current.editDraft('second');
+      hook.result.current.send();
+    });
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    expect(server.requests).toHaveLength(2);
+    expect(hook.result.current.state.phase).toBe('streaming');
+    expect(hook.result.current.state.turns.map((t) => t.message)).toEqual(['second']);
+    expect(hook.result.current.state.notice).toBeNull();
+  });
+
   test('interrupted outcome dispatches ended', async () => {
     const { server, hook, begin } = setup();
     begin();

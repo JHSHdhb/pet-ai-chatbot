@@ -28,8 +28,11 @@ export default function App({ fetchImpl }: { fetchImpl?: typeof fetch }) {
     previousPhase.current = state.phase;
     if (from === state.phase) return;
     if (state.phase === 'complete') {
-      const targets = scrollRef.current?.querySelectorAll<HTMLElement>('[data-focus-target]');
-      targets?.[targets.length - 1]?.focus();
+      // An emergency always takes focus; otherwise the newest card does.
+      const root = scrollRef.current;
+      const emergency = state.emergency && root?.querySelector<HTMLElement>('.emergency [data-focus-target]');
+      const targets = root?.querySelectorAll<HTMLElement>('[data-focus-target]');
+      (emergency || targets?.[targets.length - 1])?.focus();
     } else if (state.phase === 'awaiting_reply') {
       replyRef.current?.focus();
     } else if (state.phase === 'start' && from === 'streaming') {

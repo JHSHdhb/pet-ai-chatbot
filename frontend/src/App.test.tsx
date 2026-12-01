@@ -101,6 +101,22 @@ describe('App', () => {
     await waitFor(() => expect(within(steps).getByText('Skipped')).toBeInTheDocument());
   });
 
+  test('a two-turn emergency moves focus to the emergency heading', async () => {
+    const { server, user } = await startCase('Cat', 'My cat is straining to pee.');
+    push(server, 0, frame('final', final({ route: 'ask_followup', next_action: ACTIONS.urgent, question: 'Is any urine coming out?' })));
+    const reply = await screen.findByRole('textbox', { name: 'Your answer' });
+    await user.type(reply, 'No, nothing is coming out.{Enter}');
+    await waitFor(() => expect(server.requests).toHaveLength(2));
+    push(
+      server,
+      1,
+      frame('section', action(ACTIONS.emergency, [CORNELL]), 1),
+      frame('final', final({ route: 'emergency_now', next_action: ACTIONS.emergency, reason: 'You reported that your pet cannot pass urine.', sources: [CORNELL] }), 2),
+    );
+    const alert = await screen.findByRole('alert');
+    await waitFor(() => expect(within(alert).getByRole('heading', { name: ACTIONS.emergency })).toHaveFocus());
+  });
+
   test('the answer heading receives focus when the case completes', async () => {
     const { server } = await startCase('Dog', 'Should I bring vaccination records?');
     push(server, 0, frame('final', final({ sources: [CORNELL] })));

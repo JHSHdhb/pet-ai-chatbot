@@ -112,7 +112,8 @@
   overflow-wrap: anywhere;
 }
 
-.question-card .action-strip {
+/* Only the calm contact strip is lightened; urgent keeps its apricot fill. */
+.question-card .action-strip.tone-contact {
   background: rgba(255, 255, 255, 0.7);
 }
 

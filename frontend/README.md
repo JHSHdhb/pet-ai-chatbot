@@ -8,7 +8,9 @@ supports one follow-up question per case. Built with Vite, React, and TypeScript
 
 ## Run it
 
-You need Node 20 or newer and the backend from the project root.
+You need Node 20.19+ or 22.12+ to run the UI (Vite's requirement) and the backend from
+the project root. The test tools ask for Node 22.22+ or 24; this project was built
+and tested on Node 24.11.
 
 1. Start the backend. The offline stub needs no API key; the delay makes progress
    and Stop visible (0 to 10 seconds, default 0, affects stub streaming only):
