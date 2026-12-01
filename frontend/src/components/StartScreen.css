@@ -13,6 +13,10 @@
   flex-direction: column;
 }
 
+.start-inner > * {
+  flex-shrink: 0;
+}
+
 .start-hello {
   display: flex;
   align-items: center;

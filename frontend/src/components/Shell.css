@@ -352,3 +352,14 @@
     margin-left: 0;
   }
 }
+
+@media (max-width: 480px) {
+  .topbar-brand span {
+    display: none;
+  }
+  .topbar-sub {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

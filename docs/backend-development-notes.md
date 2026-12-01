@@ -184,6 +184,31 @@ clients, and five simultaneous streams are exercised offline by:
 uv run python -m pytest -q tests/test_streaming.py tests/test_provider_stream.py
 ```
 
+## Phase 5: Mallow web UI
+
+The React UI lives in `frontend/` and uses only `POST /api/chat/stream`. See
+[frontend/README.md](../frontend/README.md) for setup and a walkthrough. It shows the
+server's early `section` action, a progress row driven by `status` events, and the
+validated `final` (or `error`) answer with resolved citations. Emergency actions stay
+pinned until a new case. Stop aborts the fetch, and the server logs
+`stream_disconnected`. Failed or interrupted streams show veterinary-contact guidance
+and are never retried automatically.
+
+With the offline stub, a stream finishes almost at once. For demos, set
+`STUB_STREAM_DELAY_SECONDS` (a number from 0 to 10, default 0). The stub then waits
+that long before its streamed draft. The non-streaming endpoints and DeepSeek are
+unaffected, and other values fail at startup:
+
+```bash
+STUB_STREAM_DELAY_SECONDS=2 uv run uvicorn backend.main:app --reload
+```
+
+**Browser walkthrough passed on 2026-11-30** against the stub backend (delay 2 s)
+through the Vite proxy: emergency case, vague two-turn case, medication-list case with
+the FDA citation, Stop during generation, New case mid-stream, reload, and 390/360 px
+layouts. Screenshots are in `design/screens/`. A DeepSeek-backed browser run has not
+been recorded.
+
 ## Run a real DeepSeek call
 
 Install the locked dependencies if needed:
@@ -247,7 +272,7 @@ To return to offline mode, set `TRIAGE_PROVIDER=stub` and restart the server.
 uv run python -m pytest -q
 ```
 
-**156 tests pass with the retrieval dependencies and cached model installed.**
+**172 backend tests pass with the retrieval dependencies and cached model installed.**
 Tests block socket connections and use the stub or controlled provider responses.
 The native runtime test builds an index and starts the API in separate fresh
 processes, using the cached model without downloads; it skips if the model is not
@@ -400,6 +425,8 @@ evaluation/
   retrieval-dev.jsonl     # 16 separate synthetic development cases
   retrieval-results.jsonl # Actual card-level retrieval results
   card-removal-result.json # Real-embedding insufficient-evidence acceptance check
+frontend/       # Mallow React UI (see frontend/README.md)
+design/         # Approved mockup and UI screenshots
 tests/
   test_chat.py      # API contract checks
   test_triage.py    # Routing and failure regressions
@@ -408,9 +435,10 @@ tests/
   test_streaming.py # SSE contract, cancellation, timeouts, and concurrent requests
   test_rag.py       # Corpus, retrieval boundaries, citations, and FAISS checks
   test_retrieval_runtime.py # Cached-model build and API checks in fresh processes
+  test_stub_delay.py # Stub-only streaming delay setting
 ```
 
 The Phase 3 basic walkthrough and card-removal checks are complete. Phase 4 code,
 offline checks, and the user-reported ordinary local curl walkthrough have passed.
-The next implementation phase is the React UI. Matched A/B evaluation and deployment
-have their own acceptance checks in the plan.
+Phase 5, the React UI, is implemented in `frontend/`. The next phases are matched A/B
+evaluation and deployment, which have their own acceptance checks in the plan.

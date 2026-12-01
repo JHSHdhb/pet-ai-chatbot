@@ -58,14 +58,11 @@
   font-weight: 500;
 }
 
-[data-focus-target]:focus {
-  outline: none;
-}
-
+/* Headings receive focus only so screen readers land on new content;
+   they are not interactive, so no ring. */
+[data-focus-target]:focus,
 [data-focus-target]:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
-  border-radius: 6px;
+  outline: none;
 }
 
 /* Action strip: the established next step, toned by urgency. */
@@ -265,10 +262,6 @@
   line-height: 1.08;
 }
 
-.emergency h2:focus-visible {
-  outline-color: #fff;
-}
-
 .emergency-reason {
   font-size: 15px;
 }
@@ -329,7 +322,7 @@
 
 .trail li {
   position: relative;
-  width: 118px;
+  width: 132px;
   display: flex;
   flex-direction: column;
   align-items: center;
