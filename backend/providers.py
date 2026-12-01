@@ -1,5 +1,7 @@
 """Async provider boundary, with a deterministic offline implementation."""
 
+import asyncio
+import math
 import os
 from typing import Any, Protocol
 
@@ -39,6 +41,10 @@ class StubProvider:
     name = "stub"
     model = "fixed-v2"
 
+    def __init__(self, stream_delay: float = 0.0) -> None:
+        # Demo-only pause before a streamed draft, so progress and Stop are visible offline.
+        self.stream_delay = stream_delay
+
     async def generate(self, request: ChatRequest, *, evidence: list[KnowledgeCard] | None = None) -> ModelDraft:
         if evidence is not None:
             # An inspectable echo for offline plumbing tests, not a quality judge.
@@ -64,6 +70,8 @@ class StubProvider:
         )
 
     async def generate_stream(self, request: ChatRequest, *, evidence: list[KnowledgeCard] | None = None) -> ModelDraft:
+        if self.stream_delay > 0:
+            await asyncio.sleep(self.stream_delay)
         return await self.generate(request, evidence=evidence)
 
     async def close(self) -> None:
@@ -193,10 +201,26 @@ def _provider_failure(error: Exception) -> ProviderFailure:
     return ProviderFailure(kind)
 
 
+MAX_STUB_STREAM_DELAY = 10.0
+
+
+def _stub_stream_delay() -> float:
+    raw = os.environ.get("STUB_STREAM_DELAY_SECONDS")
+    if raw is None:
+        return 0.0
+    try:
+        delay = float(raw)
+    except ValueError:
+        delay = math.nan
+    if not (math.isfinite(delay) and 0 <= delay <= MAX_STUB_STREAM_DELAY):
+        raise ValueError("STUB_STREAM_DELAY_SECONDS must be a number from 0 to 10")
+    return delay
+
+
 def create_provider() -> Provider:
     mode = os.environ.get("TRIAGE_PROVIDER", "stub").strip().lower()
     if mode == "stub":
-        return StubProvider()
+        return StubProvider(stream_delay=_stub_stream_delay())
     if mode not in {"deepseek", "deepseek-ai"}:
         return UnavailableProvider("invalid_provider_configuration")
     api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
