@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mallow UI concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --board: #ECE6F4;
+    --meringue: #FCFAFF;
+    --paper: #FFFFFF;
+    --ink: #33294A;
+    --ink-2: #6B6283;
+    --ink-3: #9A92AE;
+    --line: #E8E2F1;
+    --cream: #FFF7EC;
+
+    --strawberry: #F7C5D2;  --strawberry-deep: #EFA3B8;  --strawberry-ink: #9C2F55;
+    --pistachio: #D3EBC8;   --pistachio-ink: #2F6B3A;
+    --lavender: #DDD3F5;    --lavender-ink: #5A45A3;
+    --lemon: #FBEDB0;       --lemon-ink: #765700;
+    --apricot: #FFD8BE;     --apricot-ink: #9A4515;
+    --blueberry: #C9E5F4;   --blueberry-ink: #1F5D7C;
+    --raspberry: #C8325F;
+
+    --display: "Baloo 2", system-ui, sans-serif;
+    --body: "Lexend", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1920px; height: 1310px; overflow: hidden;
+    background: var(--board);
+    background-image: radial-gradient(circle at 1px 1px, rgba(90,69,163,.10) 1px, transparent 0);
+    background-size: 22px 22px;
+    font-family: var(--body); color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  svg { display: block; }
+
+  /* ---------- board ---------- */
+  .board-head { position: absolute; left: 48px; top: 34px; right: 48px; display: flex; align-items: center; gap: 18px; }
+  .board-head h1 { font-family: var(--display); font-weight: 800; font-size: 46px; line-height: 1; letter-spacing: -.5px; }
+  .board-head p { font-size: 17px; color: var(--ink-2); margin-top: 6px; }
+  .board-head .swatches { margin-left: auto; display: flex; gap: 0; }
+  .board-head .swatches span { width: 42px; height: 42px; border-radius: 50%; margin-left: -10px; border: 3px solid var(--board); }
+
+  /* ---------- desktop window ---------- */
+  .desktop {
+    position: absolute; left: 48px; top: 128px; width: 1130px; height: 846px;
+    background: var(--meringue); border-radius: 22px; overflow: hidden;
+    box-shadow: 0 30px 60px -28px rgba(51,41,74,.35), 0 0 0 1px rgba(51,41,74,.06);
+  }
+  .chrome { height: 38px; background: #F3EFF9; display: flex; align-items: center; padding: 0 16px; gap: 8px; border-bottom: 1px solid var(--line); }
+  .chrome i { width: 11px; height: 11px; border-radius: 50%; background: #DCD5E8; }
+  .chrome .url { margin-left: 18px; height: 24px; flex: 0 0 340px; border-radius: 12px; background: var(--paper); font-size: 12px; color: var(--ink-2); display: flex; align-items: center; padding-left: 12px; }
+  .app { display: flex; height: calc(100% - 38px); }
+
+  .side { width: 284px; flex: none; padding: 22px 22px 20px; border-right: 1px solid var(--line); display: flex; flex-direction: column; background: var(--paper); }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand b { font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1; }
+  .brand small { display: block; font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+  .side h3 { font-family: var(--display); font-size: 17px; font-weight: 700; margin: 30px 0 12px; }
+  .pet-chip { display: flex; align-items: center; gap: 12px; background: #FDF0F4; border-radius: 18px; padding: 10px 14px 10px 10px; }
+  .pet-chip .face { width: 52px; height: 52px; border-radius: 50%; background: var(--strawberry); display: grid; place-items: center; }
+  .pet-chip b { font-weight: 600; font-size: 15px; display: block; }
+  .pet-chip span { font-size: 12.5px; color: var(--ink-2); }
+
+  .steps { list-style: none; position: relative; }
+  .steps li { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 18px; position: relative; }
+  .steps li:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 30px; bottom: 2px; border-left: 2px dotted #C7BEDA; }
+  .steps .dot { width: 28px; height: 28px; border-radius: 50%; flex: none; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 14px; }
+  .steps .done .dot { background: var(--pistachio); color: var(--pistachio-ink); }
+  .steps .now .dot { background: var(--blueberry); color: var(--blueberry-ink); box-shadow: 0 0 0 4px #EAF5FB; }
+  .steps b { font-weight: 500; font-size: 14.5px; display: block; padding-top: 3px; }
+  .steps span { font-size: 12.5px; color: var(--ink-2); }
+
+  .sos { margin-top: auto; border-radius: 18px; background: #FBEAF0; padding: 14px 16px; font-size: 13px; line-height: 1.45; color: #7D2443; }
+  .sos b { display: flex; gap: 8px; align-items: center; font-family: var(--display); font-size: 16px; font-weight: 700; color: var(--raspberry); margin-bottom: 4px; }
+  .fine { font-size: 11.5px; color: var(--ink-3); margin-top: 12px; line-height: 1.4; }
+
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .topbar { height: 66px; display: flex; align-items: center; padding: 0 30px; border-bottom: 1px solid var(--line); gap: 12px; background: rgba(255,255,255,.6); }
+  .topbar h2 { font-family: var(--display); font-weight: 700; font-size: 21px; line-height: 1.1; }
+  .topbar small { display: block; font-size: 12.5px; color: var(--ink-2); }
+  .btn { font-family: var(--body); font-size: 13.5px; font-weight: 500; border-radius: 999px; padding: 9px 16px; display: inline-flex; align-items: center; gap: 8px; border: 0; color: var(--ink); background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .btn.ink { background: var(--ink); color: #fff; box-shadow: none; }
+  .topbar .btn { margin-left: auto; }
+
+  .thread { flex: 1; padding: 22px 40px 0 40px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+  .daychip { align-self: center; font-size: 12px; color: var(--ink-2); background: #F1EDF8; border-radius: 999px; padding: 4px 12px; }
+  .you { align-self: flex-end; max-width: 66%; background: var(--strawberry); border-radius: 22px 22px 6px 22px; padding: 12px 18px; font-size: 15px; line-height: 1.5; }
+  .bot { display: flex; gap: 12px; align-items: flex-start; max-width: 92%; }
+  .bot .av { width: 40px; height: 40px; flex: none; margin-top: 2px; }
+
+  .ask { background: var(--lavender); border-radius: 6px 22px 22px 22px; padding: 14px 18px 14px; }
+  .ask .lbl { font-size: 12.5px; color: var(--lavender-ink); font-weight: 500; display: flex; gap: 6px; align-items: center; }
+  .ask q { quotes: none; display: block; font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1.3; margin: 4px 0 10px; }
+  .meanwhile { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--blueberry-ink); background: rgba(255,255,255,.65); border-radius: 12px; padding: 7px 10px; }
+
+  .progress-done { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--pistachio-ink); background: #EAF5E4; border-radius: 999px; padding: 6px 12px 6px 8px; }
+  .progress-done .paws { display: flex; gap: 2px; }
+
+  .answer { background: var(--paper); border-radius: 6px 24px 24px 24px; overflow: hidden; box-shadow: 0 0 0 1.5px #DCEDF6, 0 14px 30px -22px rgba(31,93,124,.45); width: 640px; }
+  .answer .hd { background: var(--blueberry); padding: 14px 20px 14px; }
+  .answer .hd .lbl { font-size: 12.5px; font-weight: 500; color: var(--blueberry-ink); display: flex; align-items: center; gap: 6px; }
+  .answer .hd h4 { font-family: var(--display); font-weight: 700; font-size: 23px; line-height: 1.2; margin-top: 2px; }
+  .answer .bd { padding: 16px 20px 18px; }
+  .answer p { font-size: 14.5px; line-height: 1.6; color: var(--ink); max-width: 64ch; }
+  .srcs { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .src { display: inline-flex; align-items: center; gap: 8px; background: #FEF7DA; border-radius: 12px; padding: 7px 11px 7px 7px; font-size: 12.5px; color: var(--lemon-ink); }
+  .src .n { width: 20px; height: 20px; border-radius: 7px; background: var(--lemon); display: grid; place-items: center; font-weight: 600; font-size: 11.5px; }
+  .src b { font-weight: 500; color: var(--ink); }
+  .answer .ft { display: flex; gap: 10px; margin-top: 14px; align-items: center; }
+
+  .composer-done { margin: 14px 40px 22px; background: var(--paper); border-radius: 22px; padding: 14px 14px 14px 22px; display: flex; align-items: center; gap: 14px; box-shadow: 0 0 0 1.5px var(--line); }
+  .composer-done p { font-size: 13.5px; color: var(--ink-2); line-height: 1.45; }
+  .composer-done p b { color: var(--ink); font-weight: 500; display: block; }
+  .composer-done .btn { margin-left: auto; flex: none; }
+
+  /* ---------- phones ---------- */
+  .phone { position: absolute; top: 128px; width: 316px; height: 675px; border-radius: 48px; background: #2C2440; padding: 11px; box-shadow: 0 30px 60px -28px rgba(51,41,74,.45); }
+  .phone .screen { width: 390px; height: 868px; transform: scale(.75); transform-origin: 0 0; border-radius: 50px; overflow: hidden; background: var(--meringue); position: relative; display: flex; flex-direction: column; }
+  .phone .notch { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 120px; height: 34px; border-radius: 20px; background: #2C2440; z-index: 5; }
+  .status { height: 54px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 34px 0 40px; font-weight: 600; font-size: 15px; }
+  .status .r { display: flex; gap: 6px; align-items: center; }
+  .caption { position: absolute; top: 816px; font-size: 15px; color: var(--ink-2); }
+  .caption b { font-family: var(--display); font-weight: 700; font-size: 19px; color: var(--ink); display: block; }
+
+  .mbar { display: flex; align-items: center; gap: 10px; padding: 8px 20px 10px; }
+  .mbar b { font-family: var(--display); font-weight: 800; font-size: 24px; }
+  .mbar .btn { margin-left: auto; padding: 7px 13px; font-size: 13px; }
+
+  /* welcome */
+  .welcome { padding: 6px 24px 0; flex: 1; display: flex; flex-direction: column; }
+  .hello { font-size: 15px; color: var(--ink-2); }
+  .welcome h2 { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1.05; margin: 2px 0 16px; text-wrap: balance; }
+  .species { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .sp { background: var(--paper); border-radius: 26px; padding: 10px 8px 10px; text-align: center; box-shadow: 0 0 0 1.5px var(--line); position: relative; }
+  .sp.on { background: #FDF0F4; box-shadow: 0 0 0 3px var(--ink); }
+  .sp .check { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+  .sp svg { margin: 0 auto; }
+  .sp b { font-family: var(--display); font-weight: 700; font-size: 20px; display: block; margin-top: 2px; }
+  .other { text-align: center; font-size: 13.5px; color: var(--ink-2); margin: 12px 0 18px; }
+  .other u { text-decoration-color: #C7BEDA; text-underline-offset: 3px; }
+  .field-l { font-weight: 500; font-size: 15px; margin-bottom: 8px; }
+  .ta { background: var(--paper); border-radius: 20px; box-shadow: 0 0 0 1.5px var(--line); padding: 14px 16px; min-height: 96px; font-size: 15px; line-height: 1.5; color: var(--ink-3); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip { font-size: 13px; border-radius: 999px; padding: 7px 12px; background: #F1EDF8; color: var(--ink); }
+  .cta { margin-top: 18px; height: 56px; border-radius: 20px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 500; font-size: 16px; }
+  .kbd { text-align: center; font-size: 12.5px; color: var(--ink-3); margin-top: 8px; }
+  .m-sos { margin: auto -24px 0; background: #FBEAF0; padding: 14px 24px 30px; font-size: 13px; line-height: 1.45; color: #7D2443; display: flex; gap: 10px; }
+
+  /* emergency */
+  .alarm { background: var(--raspberry); color: #fff; padding: 18px 22px 20px; margin: 0 12px; border-radius: 28px; }
+  .alarm .lbl { display: flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 500; opacity: .95; }
+  .alarm h3 { font-family: var(--display); font-weight: 800; font-size: 31px; line-height: 1.08; margin: 8px 0 8px; }
+  .alarm p { font-size: 15px; line-height: 1.45; opacity: .95; }
+  .alarm .go { margin-top: 16px; height: 52px; border-radius: 18px; background: #fff; color: var(--raspberry); font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .alarm .why { margin-top: 12px; font-size: 13px; display: flex; gap: 8px; align-items: center; opacity: .95; }
+  .alarm .why u { text-underline-offset: 3px; }
+  .m-thread { padding: 18px 20px 0; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .m-thread .you { max-width: 82%; font-size: 15px; }
+  .instant { font-size: 13.5px; line-height: 1.5; color: var(--ink-2); background: var(--paper); border-radius: 6px 20px 20px 20px; padding: 12px 14px; box-shadow: 0 0 0 1.5px var(--line); }
+  .instant b { color: var(--ink); font-weight: 500; }
+  .m-foot { padding: 14px 20px 34px; }
+  .m-foot .btn { width: 100%; justify-content: center; height: 52px; font-size: 15px; border-radius: 18px; }
+
+  /* ---------- bottom band ---------- */
+  .band { position: absolute; left: 48px; right: 48px; top: 1008px; height: 262px; display: grid; grid-template-columns: 640px 1fr 400px; gap: 24px; }
+  .panel { background: var(--paper); border-radius: 24px; padding: 22px 26px; box-shadow: 0 0 0 1px rgba(51,41,74,.06); }
+  .panel h5 { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.1; }
+  .panel .sub { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+
+  .pal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 18px; }
+  .pal div { font-size: 12px; line-height: 1.3; color: var(--ink-2); }
+  .pal i { display: block; height: 74px; border-radius: 37px 37px 14px 14px; margin-bottom: 8px; position: relative; }
+  .pal i::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 20px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.55); }
+  .pal b { display: block; color: var(--ink); font-weight: 500; font-size: 12.5px; }
+
+  .live { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .live .meanwhile { align-self: flex-start; background: #EAF5FB; }
+  .trail-card { display: flex; align-items: center; gap: 18px; background: #F2F9EE; border-radius: 6px 22px 22px 22px; padding: 14px 16px 14px 18px; }
+  .trail { display: flex; align-items: flex-start; gap: 0; }
+  .tstep { width: 128px; text-align: center; font-size: 12.5px; color: var(--ink-2); position: relative; }
+  .tstep .c { width: 40px; height: 40px; border-radius: 50%; margin: 0 auto 6px; display: grid; place-items: center; position: relative; z-index: 1; }
+  .tstep.done .c { background: var(--pistachio); }
+  .tstep.now .c { background: var(--paper); box-shadow: 0 0 0 3px var(--pistachio-ink), 0 0 0 9px rgba(47,107,58,.13); }
+  .tstep.todo .c { background: transparent; box-shadow: inset 0 0 0 2px #C7DDBE; }
+  .tstep.now { color: var(--ink); font-weight: 500; }
+  .tstep:not(:last-child)::after { content: ""; position: absolute; top: 20px; left: 84px; width: 88px; border-top: 2.5px dotted #A9CC9B; }
+  .trail-card .btn { margin-left: auto; }
+
+  .type .spec { margin-top: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .type .a { font-family: var(--display); font-weight: 800; font-size: 40px; line-height: 1; }
+  .type .b { font-size: 15px; line-height: 1.55; color: var(--ink); max-width: 36ch; }
+  .type .meta { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<!-- reusable SVG symbols -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="mallow" viewBox="0 0 64 64">
+      <path d="M13 22 L16 6 L29 16 Z" fill="#EFA3B8"/>
+      <path d="M51 22 L48 6 L35 16 Z" fill="#EFA3B8"/>
+      <path d="M16.5 16 L17.6 10.5 L23 14.6 Z" fill="#FFF7EC"/>
+      <path d="M47.5 16 L46.4 10.5 L41 14.6 Z" fill="#FFF7EC"/>
+      <rect x="5" y="13" width="54" height="25" rx="12.5" fill="#F7C5D2"/>
+      <path d="M8 36.5 q2 2.6 4 0 q2 2.6 4 0 q2 2.6 4 0 q2 2.6 4 0 q2 2.6 4 0 q2 2.6 4 0 q2 2.6 4 0 q2 2.6 4 0 q2 2.6 4 0 q2 2.6 4 0 q2 2.6 4 0 q2 2.6 4 0" fill="#EFA3B8"/>
+      <rect x="7" y="38" width="50" height="8" rx="4" fill="#FFF7EC"/>
+      <rect x="5" y="44" width="54" height="15" rx="7.5" fill="#F7C5D2"/>
+      <circle cx="24" cy="25" r="2.6" fill="#33294A"/>
+      <circle cx="40" cy="25" r="2.6" fill="#33294A"/>
+      <path d="M28.5 29 Q32 32.6 35.5 29" fill="none" stroke="#33294A" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="17" cy="29.5" r="3.2" fill="#EF8FAA" opacity=".55"/>
+      <circle cx="47" cy="29.5" r="3.2" fill="#EF8FAA" opacity=".55"/>
+    </symbol>
+
+    <symbol id="paw" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="16" rx="5.2" ry="4.3"/>
+      <circle cx="5.8" cy="10.2" r="2.3"/>
+      <circle cx="9.6" cy="6.4" r="2.3"/>
+      <circle cx="14.4" cy="6.4" r="2.3"/>
+      <circle cx="18.2" cy="10.2" r="2.3"/>
+    </symbol>
+
+    <symbol id="cat" viewBox="0 0 140 140">
+      <path d="M36 52 L40 14 L64 36 Z" fill="#FFF7EC" stroke="#33294A" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M104 52 L100 14 L76 36 Z" fill="#FFF7EC" stroke="#33294A" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M43 40 L45 25 L55 35 Z" fill="#F7C5D2"/>
+      <path d="M97 40 L95 25 L85 35 Z" fill="#F7C5D2"/>
+      <ellipse cx="70" cy="62" rx="40" ry="36" fill="#FFF7EC" stroke="#33294A" stroke-width="3"/>
+      <ellipse cx="55" cy="58" rx="4" ry="5.6" fill="#33294A"/>
+      <ellipse cx="85" cy="58" rx="4" ry="5.6" fill="#33294A"/>
+      <circle cx="56.4" cy="56" r="1.4" fill="#fff"/><circle cx="86.4" cy="56" r="1.4" fill="#fff"/>
+      <path d="M66 67 h8 l-4 4.5 Z" fill="#EF8FAA" stroke="#EF8FAA" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M70 71.5 q-4 5 -9 2 M70 71.5 q4 5 9 2" fill="none" stroke="#33294A" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M44 68 l-18 -3 M44 73 l-17 3 M96 68 l18 -3 M96 73 l17 3" stroke="#33294A" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="46" cy="72" r="5" fill="#EF8FAA" opacity=".35"/><circle cx="94" cy="72" r="5" fill="#EF8FAA" opacity=".35"/>
+      <!-- macaron held in front -->
+      <rect x="20" y="92" width="100" height="22" rx="11" fill="#F7C5D2" stroke="#33294A" stroke-width="3"/>
+      <rect x="24" y="112" width="92" height="8" rx="4" fill="#FFF7EC" stroke="#33294A" stroke-width="2.5"/>
+      <rect x="20" y="118" width="100" height="16" rx="8" fill="#F7C5D2" stroke="#33294A" stroke-width="3"/>
+      <ellipse cx="50" cy="93" rx="11" ry="7" fill="#FFF7EC" stroke="#33294A" stroke-width="3"/>
+      <ellipse cx="90" cy="93" rx="11" ry="7" fill="#FFF7EC" stroke="#33294A" stroke-width="3"/>
+    </symbol>
+
+    <symbol id="dog" viewBox="0 0 140 140">
+      <ellipse cx="70" cy="60" rx="38" ry="36" fill="#FFF7EC" stroke="#33294A" stroke-width="3"/>
+      <ellipse cx="84" cy="50" rx="11" ry="10" fill="#E9BE96"/>
+      <path d="M38 34 C22 34 16 58 22 76 C26 86 38 80 40 66 Z" fill="#D9A77B" stroke="#33294A" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M102 34 C118 34 124 58 118 76 C114 86 102 80 100 66 Z" fill="#D9A77B" stroke="#33294A" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="56" cy="54" r="4.6" fill="#33294A"/><circle cx="84" cy="54" r="4.6" fill="#33294A"/>
+      <circle cx="57.6" cy="52.4" r="1.4" fill="#fff"/><circle cx="85.6" cy="52.4" r="1.4" fill="#fff"/>
+      <ellipse cx="70" cy="72" rx="16" ry="11.5" fill="#fff" stroke="#33294A" stroke-width="2.5"/>
+      <ellipse cx="70" cy="66.5" rx="6.5" ry="4.6" fill="#33294A"/>
+      <path d="M70 71 v4 M70 75 q-5 4.5 -9 1 M70 75 q5 4.5 9 1" fill="none" stroke="#33294A" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M66.5 77.5 q3.5 7 7 0" fill="#EF8FAA"/>
+      <!-- macaron held in front -->
+      <rect x="20" y="92" width="100" height="22" rx="11" fill="#FBEDB0" stroke="#33294A" stroke-width="3"/>
+      <rect x="24" y="112" width="92" height="8" rx="4" fill="#FFF7EC" stroke="#33294A" stroke-width="2.5"/>
+      <rect x="20" y="118" width="100" height="16" rx="8" fill="#FBEDB0" stroke="#33294A" stroke-width="3"/>
+      <ellipse cx="50" cy="93" rx="11" ry="7" fill="#FFF7EC" stroke="#33294A" stroke-width="3"/>
+      <ellipse cx="90" cy="93" rx="11" ry="7" fill="#FFF7EC" stroke="#33294A" stroke-width="3"/>
+    </symbol>
+
+    <symbol id="ext" viewBox="0 0 16 16"><path d="M9 3h4v4M13 3 7.5 8.5M11.5 9.5V12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1h2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="phone" viewBox="0 0 16 16"><path d="M5.2 2.5 3.4 2.8C2.9 3 2.5 3.5 2.6 4c.5 4.8 4.6 8.9 9.4 9.4.5.1 1-.3 1.2-.8l.3-1.8c.1-.4-.1-.8-.5-1L11 9c-.4-.2-.8-.1-1.1.2l-.7.8a7.6 7.6 0 0 1-3.2-3.2l.8-.7c.3-.3.4-.7.2-1.1L6.2 3c-.2-.4-.6-.6-1-.5Z" fill="currentColor"/></symbol>
+    <symbol id="copy" viewBox="0 0 16 16"><rect x="5" y="5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10.5h-.2A1.3 1.3 0 0 1 2 9.2V3.3C2 2.6 2.6 2 3.3 2h5.9c.7 0 1.3.6 1.3 1.3v.2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="check" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="q" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.2 6.3a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".9" fill="currentColor"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 6.5v11M6.5 12h11" stroke="#C8325F" stroke-width="3.4" stroke-linecap="round"/></symbol>
+    <symbol id="pin" viewBox="0 0 16 16"><path d="M8 14.5s4.8-4.2 4.8-8A4.8 4.8 0 0 0 3.2 6.5c0 3.8 4.8 8 4.8 8Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8" cy="6.5" r="1.7" fill="currentColor"/></symbol>
+    <symbol id="stop" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="2" fill="currentColor"/></symbol>
+    <symbol id="send" viewBox="0 0 16 16"><path d="M2.5 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="board-head">
+  <svg width="68" height="68"><use href="#mallow"/></svg>
+  <div>
+    <h1>Mallow</h1>
+    <p>A React chat front end for the pet triage API, in macaron colors</p>
+  </div>
+  <div class="swatches">
+    <span style="background:#F7C5D2"></span><span style="background:#FFD8BE"></span><span style="background:#FBEDB0"></span><span style="background:#D3EBC8"></span><span style="background:#C9E5F4"></span><span style="background:#DDD3F5"></span><span style="background:#C8325F"></span>
+  </div>
+</header>
+
+<!-- ================= DESKTOP ================= -->
+<section class="desktop">
+  <div class="chrome"><i></i><i></i><i></i><div class="url">localhost:5173</div></div>
+  <div class="app">
+    <aside class="side">
+      <div class="brand">
+        <svg width="46" height="46"><use href="#mallow"/></svg>
+        <div><b>Mallow</b><small>Pet check-in helper</small></div>
+      </div>
+
+      <h3>Checking on</h3>
+      <div class="pet-chip">
+        <div class="face"><svg width="46" height="46" viewBox="0 6 140 90"><use href="#cat"/></svg></div>
+        <div><b>Cat</b><span>To switch pets, start a new case</span></div>
+      </div>
+
+      <h3>How a check-in works</h3>
+      <ol class="steps">
+        <li class="done"><div class="dot"><svg width="14" height="14" style="color:var(--pistachio-ink)"><use href="#check"/></svg></div><div><b>Describe what you see</b><span>In your own words</span></div></li>
+        <li class="done"><div class="dot"><svg width="14" height="14" style="color:var(--pistachio-ink)"><use href="#check"/></svg></div><div><b>Answer one question</b><span>Only if Mallow needs it</span></div></li>
+        <li class="now"><div class="dot">3</div><div><b>Get your next step</b><span>With the sources behind it</span></div></li>
+      </ol>
+
+      <div class="sos">
+        <b><svg width="20" height="20"><use href="#cross"/></svg>Don't wait on a chat</b>
+        If your pet is struggling to breathe, has collapsed, or can't pee, go to an emergency vet now.
+      </div>
+      <p class="fine">Mallow is a demo built on synthetic cases. It doesn't diagnose or prescribe.</p>
+    </aside>
+
+    <div class="main">
+      <div class="topbar">
+        <div><h2>Hiding and skipping meals</h2><small>Cat check-in, started 9:41 AM</small></div>
+        <button class="btn"><svg width="14" height="14"><use href="#plus"/></svg>New case</button>
+      </div>
+
+      <div class="thread">
+        <div class="you">She's been hiding under the bed and not eating much since yesterday.</div>
+
+        <div class="bot">
+          <svg class="av"><use href="#mallow"/></svg>
+          <div class="ask">
+            <div class="lbl"><svg width="14" height="14"><use href="#q"/></svg>One quick question</div>
+            <q>What else are you seeing right now? Any vomiting, trouble breathing, or changes in the litter box?</q>
+            <div class="meanwhile"><svg width="14" height="14"><use href="#phone"/></svg>Meanwhile: contact a veterinarian for guidance on the next step.</div>
+          </div>
+        </div>
+
+        <div class="you">No vomiting, and she's peeing normally. Just sleepy, and she skipped breakfast.</div>
+
+        <div class="bot" style="align-items:center; margin-bottom:-4px">
+          <div style="width:40px"></div>
+          <span class="progress-done">
+            <span class="paws"><svg width="14" height="14" fill="#2F6B3A"><use href="#paw"/></svg><svg width="14" height="14" fill="#2F6B3A"><use href="#paw"/></svg><svg width="14" height="14" fill="#2F6B3A"><use href="#paw"/></svg></span>
+            Read 2 vet notes and checked the answer
+          </span>
+        </div>
+
+        <div class="bot">
+          <svg class="av"><use href="#mallow"/></svg>
+          <article class="answer">
+            <div class="hd">
+              <div class="lbl"><svg width="14" height="14"><use href="#phone"/></svg>Your next step</div>
+              <h4>Contact a veterinarian for guidance on the next step.</h4>
+            </div>
+            <div class="bd">
+              <p>A day of hiding and eating less is worth a call to your vet. Before you call, note when it started and list any medicines or supplements she takes.</p>
+              <div class="srcs">
+                <span class="src"><span class="n">1</span><b>Urgent Care</b> Cornell University <svg width="13" height="13"><use href="#ext"/></svg></span>
+                <span class="src"><span class="n">2</span><b>Veterinary Medication Errors</b> FDA <svg width="13" height="13"><use href="#ext"/></svg></span>
+              </div>
+              <div class="ft">
+                <button class="btn"><svg width="14" height="14"><use href="#copy"/></svg>Copy notes for your vet</button>
+                <span style="font-size:12.5px;color:var(--ink-3)">A short case summary to paste or read out</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="composer-done">
+        <svg width="34" height="34" fill="#C7BEDA"><use href="#paw"/></svg>
+        <p><b>This check-in is complete.</b>Mallow asks at most one follow-up per case, so a new question starts fresh.</p>
+        <button class="btn ink"><svg width="14" height="14"><use href="#plus"/></svg>Start a new case</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHONE 1: START ================= -->
+<section class="phone" style="left:1218px">
+  <div class="screen">
+    <div class="notch"></div>
+    <div class="status"><span>9:41</span><span class="r"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#33294A"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#33294A"/><rect x="10" y="2" width="3" height="10" rx="1" fill="#33294A"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#33294A"/></svg><svg width="26" height="13" viewBox="0 0 26 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="#33294A"/><rect x="2.5" y="2.5" width="16" height="8" rx="2" fill="#33294A"/><rect x="24" y="4" width="2" height="5" rx="1" fill="#33294A"/></svg></span></div>
+    <div class="mbar"><svg width="36" height="36"><use href="#mallow"/></svg><b>Mallow</b></div>
+    <div class="welcome">
+      <p class="hello">Hi, I'm Mallow. Let's figure out your next step.</p>
+      <h2>Who are we checking on?</h2>
+      <div class="species">
+        <div class="sp on">
+          <span class="check"><svg width="14" height="14" style="color:#fff"><use href="#check"/></svg></span>
+          <svg width="128" height="128"><use href="#cat"/></svg><b>Cat</b>
+        </div>
+        <div class="sp">
+          <svg width="128" height="128"><use href="#dog"/></svg><b>Dog</b>
+        </div>
+      </div>
+      <p class="other">Different animal? <u>Mallow covers cats and dogs</u></p>
+      <div class="field-l">What's happening right now?</div>
+      <div class="ta">For example: she keeps going to the litter box but nothing comes out</div>
+      <div class="chips"><span class="chip">Ate something odd</span><span class="chip">Getting ready for a vet visit</span><span class="chip">Litter box trouble</span></div>
+      <div class="cta"><svg width="20" height="20" fill="#F7C5D2"><use href="#paw"/></svg>Start check-in</div>
+      <p class="kbd">Enter to send, Shift + Enter for a new line</p>
+      <div class="m-sos"><svg width="22" height="22" style="flex:none"><use href="#cross"/></svg><span>Breathing trouble, collapse, or can't pee? Go to an emergency vet now. Mallow isn't a vet.</span></div>
+    </div>
+  </div>
+</section>
+<p class="caption" style="left:1222px; top:820px"><b>Start a check-in</b>Pick a pet, describe it, send</p>
+
+<!-- ================= PHONE 2: EMERGENCY ================= -->
+<section class="phone" style="left:1556px">
+  <div class="screen">
+    <div class="notch"></div>
+    <div class="status"><span>9:43</span><span class="r"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#33294A"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#33294A"/><rect x="10" y="2" width="3" height="10" rx="1" fill="#33294A"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#33294A"/></svg><svg width="26" height="13" viewBox="0 0 26 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="#33294A"/><rect x="2.5" y="2.5" width="16" height="8" rx="2" fill="#33294A"/><rect x="24" y="4" width="2" height="5" rx="1" fill="#33294A"/></svg></span></div>
+    <div class="mbar"><svg width="36" height="36"><use href="#mallow"/></svg><b>Mallow</b><button class="btn"><svg width="13" height="13"><use href="#plus"/></svg>New case</button></div>
+
+    <div class="alarm">
+      <div class="lbl"><svg width="22" height="22"><use href="#cross"/></svg>Emergency</div>
+      <h3>Go to the nearest emergency veterinary hospital now.</h3>
+      <p>You reported that your pet cannot pass urine.</p>
+      <div class="go"><svg width="18" height="18"><use href="#pin"/></svg>Find emergency vets nearby</div>
+      <div class="why"><svg width="14" height="14"><use href="#ext"/></svg><span>Source: <u>Urgent Care, Cornell University Hospital for Animals</u></span></div>
+    </div>
+
+    <div class="m-thread">
+      <div class="you">My cat keeps trying to pee but no urine comes out.</div>
+      <div class="bot" style="max-width:100%">
+        <svg class="av" style="width:34px;height:34px"><use href="#mallow"/></svg>
+        <div class="instant"><b>This answer came straight from Mallow's emergency checklist,</b> so it didn't wait for the AI. The red card stays pinned at the top while this case is open.</div>
+      </div>
+    </div>
+    <div class="m-foot"><button class="btn"><svg width="14" height="14"><use href="#plus"/></svg>Start a new case</button></div>
+  </div>
+</section>
+<p class="caption" style="left:1560px; top:820px"><b>Emergency</b>The one loud color in the app</p>
+
+<!-- ================= BOTTOM BAND ================= -->
+<section class="band">
+  <div class="panel">
+    <h5>Color tells you how urgent it is</h5>
+    <p class="sub">Soft macaron shades for everything calm. Raspberry is saved for emergencies.</p>
+    <div class="pal">
+      <div><i style="background:#F7C5D2"></i><b>Strawberry</b>You</div>
+      <div><i style="background:#DDD3F5"></i><b>Lavender</b>Question</div>
+      <div><i style="background:#D3EBC8"></i><b>Pistachio</b>In progress</div>
+      <div><i style="background:#FBEDB0"></i><b>Lemon</b>Sources</div>
+      <div><i style="background:#C9E5F4"></i><b>Blueberry</b>Contact vet</div>
+      <div><i style="background:#FFD8BE"></i><b>Apricot</b>Urgent call</div>
+      <div><i style="background:#C8325F"></i><b>Raspberry</b>Go now</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h5>While Mallow works</h5>
+    <p class="sub">The next step shows first. Paw prints track the stream, and Stop cancels it.</p>
+    <div class="live">
+      <div class="meanwhile"><svg width="14" height="14"><use href="#phone"/></svg>Contact a veterinarian for guidance on the next step.</div>
+      <div class="trail-card">
+        <div class="trail">
+          <div class="tstep done"><div class="c"><svg width="20" height="20" fill="#2F6B3A"><use href="#paw"/></svg></div>Next step ready</div>
+          <div class="tstep now"><div class="c"><svg width="20" height="20" fill="#2F6B3A"><use href="#paw"/></svg></div>Reading vet notes</div>
+          <div class="tstep todo"><div class="c"><svg width="20" height="20" fill="#C7DDBE"><use href="#paw"/></svg></div>Writing your answer</div>
+        </div>
+        <button class="btn"><svg width="14" height="14"><use href="#stop"/></svg>Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel type">
+    <h5>Type</h5>
+    <p class="sub">Rounded headings, very readable body text</p>
+    <div class="spec">
+      <div><div class="a">Baloo 2</div><div class="meta">Headings and next steps, 600 to 800</div></div>
+      <div><div class="b">Lexend for everything you read. It was designed to make reading easier, which matters when someone is worried.</div></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

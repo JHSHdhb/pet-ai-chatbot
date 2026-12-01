@@ -1,0 +1,57 @@
+{
+  "run_at": "2026-12-01T01:15:33.574234+00:00",
+  "case_id": "symptom_notes",
+  "query": "What should I record about when symptoms started and how they changed?",
+  "species": "dog",
+  "removed_card_id": "prep_symptom_timeline",
+  "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "min_score": 0.4,
+  "original_index_version": "2a04f5cbd8fd2b9c",
+  "modified_index_version": "9f9649f7dd4819ee",
+  "original_corpus_sha256": "6ba6fabc414fe692931cefb3ca9fe35ed7aed1bbd86c32b0248d9d56869a076c",
+  "modified_corpus_sha256": "077a030a6bc2966796f90e0a070b697ad43fd8edc9a5af46f7fddbb1c1e46ca2",
+  "remaining_card_count": 13,
+  "before": {
+    "matches": [
+      {
+        "card": {
+          "id": "prep_symptom_timeline",
+          "species": [
+            "all"
+          ],
+          "topic": "call_preparation",
+          "text": "Prepare written symptom notes for the veterinary visit, including when the symptoms began and how they have changed.",
+          "source_title": "Urgent Care | Cornell University Hospital for Animals",
+          "source_url": "https://www.vet.cornell.edu/hospitals/services/urgent-care",
+          "region": "general",
+          "reviewed_on": "2026-11-30",
+          "reuse_basis": "Original factual note; source linked for verification. No article wording or images copied.",
+          "emergency_evidence": false
+        },
+        "score": 0.5988183617591858
+      }
+    ],
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "index_version": "2a04f5cbd8fd2b9c",
+    "min_score": 0.4
+  },
+  "after": {
+    "matches": [],
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "index_version": "9f9649f7dd4819ee",
+    "min_score": 0.4
+  },
+  "status_code": 200,
+  "response": {
+    "route": "contact_vet",
+    "next_action": "Contact a veterinarian for guidance on the next step.",
+    "reason": "The available reference material does not support an answer to this question.",
+    "question": null,
+    "source_ids": [],
+    "sources": [],
+    "request_id": "a595d7ca-9986-4601-90c8-37103527793e"
+  },
+  "provider_calls": 0,
+  "scope": "One synthetic development case, real cached embeddings and a temporary rebuilt index; no generation call."
+}
