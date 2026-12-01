@@ -9,3 +9,5 @@ __pycache__/
 .DS_Store
 .cache/
 knowledge/index/
+frontend/node_modules/
+frontend/dist/
