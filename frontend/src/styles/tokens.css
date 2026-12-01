@@ -1,0 +1,25 @@
+/* Macaron palette. Color encodes urgency; raspberry is reserved for emergencies. */
+:root {
+  --meringue: #FCFAFF;
+  --paper: #FFFFFF;
+  --ink: #33294A;
+  --ink-2: #6B6283;
+  --ink-3: #9A92AE;
+  --line: #E8E2F1;
+  --cream: #FFF7EC;
+  --mist: #F1EDF8;
+
+  --strawberry: #F7C5D2;   --strawberry-ink: #9C2F55;   --strawberry-tint: #FDF0F4;
+  --lavender: #DDD3F5;     --lavender-ink: #5A45A3;
+  --pistachio: #D3EBC8;    --pistachio-ink: #2F6B3A;    --pistachio-tint: #F2F9EE;
+  --lemon: #FBEDB0;        --lemon-ink: #765700;        --lemon-tint: #FEF7DA;
+  --blueberry: #C9E5F4;    --blueberry-ink: #1F5D7C;    --blueberry-tint: #EAF5FB;
+  --apricot: #FFD8BE;      --apricot-ink: #9A4515;      --apricot-tint: #FFF0E6;
+  --raspberry: #C8325F;    --raspberry-ink: #7D2443;    --raspberry-tint: #FBEAF0;
+
+  --display: 'Baloo 2', system-ui, sans-serif;
+  --body: 'Lexend', system-ui, sans-serif;
+
+  --radius-card: 24px;
+  --radius-control: 999px;
+}

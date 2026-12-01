@@ -1,0 +1,213 @@
+.start {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  padding: 40px 24px 32px;
+}
+
+.start-inner {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+}
+
+.start-hello {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+}
+
+.start-title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(30px, 6vw, 40px);
+  line-height: 1.05;
+  margin: 10px 0 20px;
+  text-wrap: balance;
+}
+
+.species {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.species-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 8px 12px;
+  border-radius: 26px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1.5px var(--line);
+  cursor: pointer;
+  transition: box-shadow 0.15s, background 0.15s;
+}
+
+.species-card:hover {
+  box-shadow: 0 0 0 1.5px var(--ink-3);
+}
+
+.species-card.is-on {
+  background: var(--strawberry-tint);
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.species-card:has(input:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.species-card-small {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.species-card-small .species-name {
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 14.5px;
+  margin: 0;
+}
+
+.species-card-small.is-on {
+  background: #F4F0FC;
+}
+
+.species-check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.species-card-small .species-check {
+  position: static;
+  width: 22px;
+  height: 22px;
+}
+
+.species-name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 20px;
+  margin-top: 2px;
+}
+
+.species-note {
+  font-size: 13px;
+  color: var(--ink-2);
+  text-align: center;
+  margin: 10px 0 22px;
+}
+
+.field-label {
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.start-input {
+  width: 100%;
+  min-height: 104px;
+  resize: vertical;
+  border: 0;
+  border-radius: 20px;
+  padding: 14px 16px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1.5px var(--line);
+  line-height: 1.5;
+}
+
+.start-input::placeholder {
+  color: var(--ink-3);
+}
+
+.start-input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chip {
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 13px;
+  background: var(--mist);
+}
+
+.chip:hover {
+  background: var(--lavender);
+}
+
+.notice {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--mist);
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.start-send {
+  margin-top: 18px;
+  height: 56px;
+  border: 0;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.start-hint {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  margin-top: 8px;
+}
+
+.start-sos {
+  display: none;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--raspberry-tint);
+  color: var(--raspberry-ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.start-sos svg {
+  flex: none;
+}
+
+/* The sidebar carries the safety note on wide screens. */
+@media (max-width: 1023px) {
+  .start-sos {
+    display: flex;
+  }
+}
